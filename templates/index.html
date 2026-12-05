@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Code Doctor AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <nav class="navbar">
+
+        <div class="brand">
+            <div class="brand-icon">⚕️</div>
+
+            <span>Code Doctor AI</span>
+        </div>
+
+        <div class="ai-status">
+            <span class="status-dot"></span>
+            AI Powered
+        </div>
+
+    </nav>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="container">
+
+        <!-- HERO -->
+
+        <section class="hero">
+        <img src="{{ url_for('static', filename='code-doctor-art.png') }}"
+     class="doctor-art"
+     alt="Code Doctor AI">
+            <div class="hero-badge">
+                ✦ AI Coding Assistant
+            </div>
+
+            <h1>
+                Find the bug.
+                <span>Fix the code.</span>
+            </h1>
+
+            <p>
+                Paste your code and let Code Doctor AI analyze
+                errors, explain problems, and suggest fixes.
+            </p>
+
+        </section>
+
+
+        <!-- ================= WORKSPACE ================= -->
+
+        <section class="workspace">
+
+
+            <!-- ================= CODE PANEL ================= -->
+
+            <div class="panel code-panel">
+
+                <div class="panel-header">
+
+                    <div class="panel-title">
+
+                        <div class="title-icon">
+                            ⌘
+                        </div>
+
+                        <div>
+                            <h2>Your Code</h2>
+
+                            <p>
+                                Paste your code below
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="language-box">
+
+                        <label for="language">
+                            ᴘʀᴏɢʀᴀᴍᴍɪɴɢ ʟᴀɴɢᴜᴀɢᴇ
+                        </label>
+
+                        <select id="language">
+
+                            <option value="C">C</option>
+                            <option value="C++">C++</option>
+                            <option value="Python">Python</option>
+                            <option value="Java">Java</option>
+                            <option value="JavaScript">JavaScript</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CODE EDITOR -->
+
+                <div class="editor-wrapper">
+
+                    <div class="editor-topbar">
+
+                        <div class="window-dots">
+
+                            <span></span>
+                            <span></span>
+                            <span></span>
+
+                        </div>
+
+                        <span class="filename">
+                            source.code
+                        </span>
+
+                        <span id="charCount">
+                            0 characters
+                        </span>
+
+                    </div>
+
+
+                    <textarea
+                        id="code"
+                        placeholder="// Paste your code here..."
+                        spellcheck="false"
+                    ></textarea>
+
+                </div>
+
+
+                <!-- BUTTONS -->
+
+                <div class="action-row">
+
+                    <button
+                        id="clearBtn"
+                        class="secondary-btn"
+                        type="button"
+                    >
+                        Clear
+                    </button>
+
+
+                    <button
+                        id="debugBtn"
+                        class="primary-btn"
+                        type="button"
+                    >
+
+                        <span id="btnIcon">
+                            ✦
+                        </span>
+
+                        <span id="btnText">
+                            Diagnose Code
+                        </span>
+
+                        <span>
+                            →
+                        </span>
+
+                    </button>
+
+                </div>
+
+
+                <div class="shortcut">
+                    Ctrl + Enter to diagnose
+                </div>
+
+            </div>
+
+
+            <!-- ================= RESULT PANEL ================= -->
+
+            <div class="panel result-panel">
+
+                <div class="panel-header">
+
+                    <div class="panel-title">
+
+                        <div class="title-icon">
+                            ✦
+                        </div>
+
+                        <div>
+
+                            <h2>AI Diagnosis</h2>
+
+                            <p>
+                                Your Code Doctor's report
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- RESULT -->
+
+                <div
+                    id="result"
+                    class="result-content"
+                >
+
+                    <div class="empty-state">
+
+                        <div class="empty-icon">
+                            ✦
+                        </div>
+
+                        <h3>
+                            Ready to Diagnose
+                        </h3>
+
+                        <p>
+                            Your AI debugging report will appear here.
+                            Paste some code and click
+                            <strong>Diagnose Code.</strong>
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- COPY BUTTON -->
+
+                <button
+                    id="copyBtn"
+                    class="copy-btn"
+                    type="button"
+                    style="display: none;"
+                >
+                    Copy Result
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= FEATURES ================= -->
+
+        <section class="features">
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    🔍
+                </div>
+
+                <h3>
+                    Deep Analysis
+                </h3>
+
+                <p>
+                    Detect syntax, logic and runtime problems.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    🔧
+                </div>
+
+                <h3>
+                    Fixed Code
+                </h3>
+
+                <p>
+                    Get complete corrected code.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    ⚡
+                </div>
+
+                <h3>
+                    Complexity
+                </h3>
+
+                <p>
+                    Understand time and space complexity.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    💡
+                </div>
+
+                <h3>
+                    Easy Explanation
+                </h3>
+
+                <p>
+                    Learn why the error happens.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <p>
+            Code Doctor AI · Built with Flask + Gemini
+        </p>
+
+    </footer>
+
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script>
+
+        const codeInput = document.getElementById("code");
+
+        const languageInput =
+            document.getElementById("language");
+
+        const debugBtn =
+            document.getElementById("debugBtn");
+
+        const clearBtn =
+            document.getElementById("clearBtn");
+
+        const copyBtn =
+            document.getElementById("copyBtn");
+
+        const result =
+            document.getElementById("result");
+
+        const charCount =
+            document.getElementById("charCount");
+
+        const btnText =
+            document.getElementById("btnText");
+
+        const btnIcon =
+            document.getElementById("btnIcon");
+
+
+        /* ================= CHARACTER COUNTER ================= */
+
+        function updateCharacterCount() {
+
+            const count = codeInput.value.length;
+
+            charCount.textContent =
+                `${count} characters`;
+
+        }
+
+        codeInput.addEventListener(
+            "input",
+            updateCharacterCount
+        );
+
+
+        /* ================= CLEAR ================= */
+
+        clearBtn.addEventListener(
+            "click",
+            function () {
+
+                codeInput.value = "";
+
+                updateCharacterCount();
+
+                result.innerHTML = `
+                    <div class="empty-state">
+
+                        <div class="empty-icon">
+                            ✦
+                        </div>
+
+                        <h3>
+                            Ready to Diagnose
+                        </h3>
+
+                        <p>
+                            Your AI debugging report will appear here.
+                            Paste some code and click
+                            <strong>Diagnose Code.</strong>
+                        </p>
+
+                    </div>
+                `;
+
+                result.classList.remove("has-result");
+
+                copyBtn.style.display = "none";
+
+                codeInput.focus();
+
+            }
+        );
+
+
+        /* ================= FORMAT AI RESPONSE ================= */
+
+        function formatAIResponse(text) {
+
+            let formatted = text;
+
+            /*
+             * Escape HTML first so AI output
+             * cannot accidentally break the page.
+             */
+
+            formatted = formatted
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;");
+
+
+            /* CODE BLOCKS */
+
+            formatted = formatted.replace(
+                /```(?:[a-zA-Z0-9+#.-]+)?\n?([\s\S]*?)```/g,
+                function(match, code) {
+
+                    return `
+                        <pre class="code-result"><code>${code.trim()}</code></pre>
+                    `;
+
+                }
+            );
+
+
+            /* HEADINGS */
+
+            formatted = formatted.replace(
+                /^##\s+(.+)$/gm,
+                `<div class="solution-heading">$1</div>`
+            );
+
+
+            /* BOLD */
+
+            formatted = formatted.replace(
+                /\*\*(.*?)\*\*/g,
+                "<strong>$1</strong>"
+            );
+
+
+            /* NUMBERED LIST */
+
+            formatted = formatted.replace(
+                /^(\d+)\.\s+(.*)$/gm,
+                "<div class=\"result-list-item\"><strong>$1.</strong> $2</div>"
+            );
+
+
+            /* BULLET LIST */
+
+            formatted = formatted.replace(
+                /^[-*]\s+(.*)$/gm,
+                "<div class=\"result-list-item\">• $1</div>"
+            );
+
+
+            /* LINE BREAKS */
+
+            formatted = formatted.replace(
+                /\n/g,
+                "<br>"
+            );
+
+
+            return formatted;
+
+        }
+
+
+        /* ================= DEBUG ================= */
+
+        async function debugCode() {
+
+            const code =
+                codeInput.value.trim();
+
+            const language =
+                languageInput.value;
+
+
+            /* EMPTY CODE */
+
+            if (!code) {
+
+                result.innerHTML = `
+                    <div class="error-state">
+
+                        <div class="error-icon">
+                            !
+                        </div>
+
+                        <h3>
+                            No Code Entered
+                        </h3>
+
+                        <p>
+                            Please paste some code first.
+                        </p>
+
+                    </div>
+                `;
+
+                copyBtn.style.display = "none";
+
+                return;
+            }
+
+
+            /* LOADING */
+
+            debugBtn.disabled = true;
+
+            btnIcon.textContent = "◌";
+
+            btnText.textContent =
+                "Diagnosing...";
+
+
+            result.innerHTML = `
+                <div class="loading-state">
+
+                    <div class="loading-spinner"></div>
+
+                    <h3>
+                        Analyzing your code...
+                    </h3>
+
+                    <p>
+                        Code Doctor AI is checking for errors.
+                    </p>
+
+                </div>
+            `;
+
+            copyBtn.style.display = "none";
+
+
+            try {
+
+                /*
+                 * IMPORTANT:
+                 * Flask route is /debug
+                 */
+
+                const response =
+                    await fetch("/debug", {
+
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type":
+                                "application/json"
+                        },
+
+                        body: JSON.stringify({
+
+                            language: language,
+
+                            code: code
+
+                        })
+
+                    });
+
+
+                const data =
+                    await response.json();
+
+
+                /* SERVER ERROR */
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        data.error ||
+                        "Something went wrong."
+                    );
+
+                }
+
+
+                /* SHOW RESULT */
+
+                result.innerHTML =
+                    formatAIResponse(
+                        data.result
+                    );
+
+                result.classList.add(
+                    "has-result"
+                );
+
+                copyBtn.style.display =
+                    "block";
+
+
+            } catch (error) {
+
+                console.error(
+                    "Diagnosis error:",
+                    error
+                );
+
+
+                result.innerHTML = `
+                    <div class="error-state">
+
+                        <div class="error-icon">
+                            !
+                        </div>
+
+                        <h3>
+                            Something went wrong
+                        </h3>
+
+                        <p>
+                            ${error.message}
+                        </p>
+
+                    </div>
+                `;
+
+                copyBtn.style.display =
+                    "none";
+
+            } finally {
+
+                debugBtn.disabled =
+                    false;
+
+                btnIcon.textContent =
+                    "✦";
+
+                btnText.textContent =
+                    "Diagnose Code";
+
+            }
+
+        }
+
+
+        /* ================= BUTTON ================= */
+
+        debugBtn.addEventListener(
+            "click",
+            debugCode
+        );
+
+
+        /* ================= CTRL + ENTER ================= */
+
+        codeInput.addEventListener(
+            "keydown",
+            function(event) {
+
+                if (
+                    event.ctrlKey &&
+                    event.key === "Enter"
+                ) {
+
+                    event.preventDefault();
+
+                    debugCode();
+
+                }
+
+            }
+        );
+
+
+        /* ================= COPY ================= */
+
+        copyBtn.addEventListener(
+            "click",
+            async function() {
+
+                const text =
+                    result.innerText;
+
+                try {
+
+                    await navigator.clipboard.writeText(
+                        text
+                    );
+
+                    const originalText =
+                        copyBtn.textContent;
+
+                    copyBtn.textContent =
+                        "✓ Copied!";
+
+                    setTimeout(
+                        function() {
+
+                            copyBtn.textContent =
+                                originalText;
+
+                        },
+                        1500
+                    );
+
+                } catch (error) {
+
+                    console.error(
+                        "Copy failed:",
+                        error
+                    );
+
+                }
+
+            }
+        );
+
+
+        /* ================= INITIAL COUNT ================= */
+
+        updateCharacterCount();
+// =========================================
+// MOUSE FOLLOW 3D EFFECT
+// =========================================
+
+const panels = document.querySelectorAll(".workspace .panel");
+
+panels.forEach(panel => {
+
+    panel.addEventListener("mousemove", (e) => {
+
+        const rect = panel.getBoundingClientRect();
+
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+
+        const rotateY = ((x - centerX) / centerX) * 1;
+        const rotateX = ((centerY - y) / centerY) * 1;
+
+        panel.style.transform = `
+            perspective(1000px)
+            rotateX(${rotateX}deg)
+            rotateY(${rotateY}deg)
+            translateY(-4px)
+        `;
+    });
+
+    panel.addEventListener("mouseleave", () => {
+
+        panel.style.transform = `
+            perspective(1000px)
+            rotateX(0deg)
+            rotateY(0deg)
+            translateY(0)
+        `;
+    });
+
+});
+// ==========================================
+// FEATURE CARD CONTROLS
+// ==========================================
+
+// ==========================================
+// FEATURE CARD CONTROLS
+// ==========================================
+
+const featureCards = document.querySelectorAll(".feature-card");
+
+function showDiagnosisSection(sectionName) {
+
+    const resultContent = document.getElementById("result");
+
+    if (!resultContent) return;
+
+    const sections =
+        resultContent.querySelectorAll(".solution-heading");
+
+    if (sections.length === 0) return;
+
+    let selectedSection = null;
+
+    sections.forEach((section) => {
+
+        if (
+            section.textContent
+                .trim()
+                .toLowerCase()
+                .includes(sectionName.toLowerCase())
+        ) {
+            selectedSection = section;
+        }
+
+    });
+
+    if (!selectedSection) return;
+
+    // Hide all sections
+    sections.forEach((section) => {
+
+        section.style.display = "none";
+
+        let next = section.nextElementSibling;
+
+        while (
+            next &&
+            !next.classList.contains("solution-heading")
+        ) {
+            next.style.display = "none";
+            next = next.nextElementSibling;
+        }
+
+    });
+
+    // Show selected section
+    selectedSection.style.display = "";
+
+    let next = selectedSection.nextElementSibling;
+
+    while (
+        next &&
+        !next.classList.contains("solution-heading")
+    ) {
+        next.style.display = "";
+        next = next.nextElementSibling;
+    }
+
+}
+
+
+// ==========================================
+// FEATURE CARD CLICK
+// ==========================================
+
+featureCards.forEach((card) => {
+
+    card.addEventListener("click", () => {
+
+        const title =
+            card.querySelector("h3")?.textContent.trim();
+
+        if (title === "Deep Analysis") {
+            showDiagnosisSection("problem");
+        }
+
+        if (title === "Fixed Code") {
+            showDiagnosisSection("fixed code");
+        }
+
+        if (title === "Complexity") {
+            showDiagnosisSection("complexity");
+        }
+
+        if (title === "Easy Explanation") {
+            showDiagnosisSection("explanation");
+        }
+
+        // Highlight selected card
+        featureCards.forEach((item) => {
+            item.classList.remove("active");
+        });
+
+        card.classList.add("active");
+
+    });
+
+});
+    </script>
+
+</body>
+</html>
