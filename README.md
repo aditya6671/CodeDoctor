@@ -136,6 +136,14 @@ Code Doctor AI provides AI-generated debugging and code review suggestions. Its 
 - More detailed debugging reports.
 - Advanced code quality analysis.
 - Improved error explanations and recommendations.
+  <img width="1522" height="777" alt="Screenshot 2026-12-05 135843" src="https://github.com/user-attachments/assets/d32a244e-e60e-4a34-bf1b-fbb177b9c573" />
+  <img width="1418" height="757" alt="Screenshot 2026-12-05 140101" src="https://github.com/user-attachments/assets/e3a39f6f-e179-45ff-b63d-5e1370dc303e" />
+  <img width="1461" height="777" alt="Screenshot 2026-12-05 140145" src="https://github.com/user-attachments/assets/dd9d65f9-3b92-4c28-b391-0fce39bcadcd" />
+  <img width="1312" height="762" alt="Screenshot 2026-12-05 143552" src="https://github.com/user-attachments/assets/396a7438-5264-411e-bcc7-862da0070e3b" />
+
+
+
+
 
 ## Author
 
