@@ -2,9 +2,13 @@
 
 **An AI-powered code analysis and debugging assistant built with Python, Flask, and Google Gemini.**
 
-Code Doctor AI helps developers understand, debug, and improve their code through AI-powered analysis. It supports multiple programming languages and provides an interactive web interface as well as a command-line interface.
+Code Doctor AI is an AI-powered code analysis and debugging platform that helps developers identify errors, understand code logic, and improve code quality. It supports multiple programming languages and provides AI-generated explanations and suggestions for better code.
 
-The goal is to make code analysis more accessible by helping developers identify potential issues, understand errors, review code quality, and explore possible improvements.
+The project offers two interfaces:
+- **Web Interface:** Analyze and debug code through an interactive web application.
+- **CLI:** Perform code analysis directly from the terminal.
+
+Built to make debugging simpler and help developers write cleaner, more reliable code.
 
 ## Features
 
