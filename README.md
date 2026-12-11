@@ -1,4 +1,4 @@
-# Code Doctor AI 🩺
+# **𝘾̲𝙤̲𝙙̲𝙚̲ 𝘿̲𝙤̲𝙘̲𝙩̲𝙤̲𝙧̲ 𝘼̲𝙄̲ 🩺**:->
 
 **An AI-powered code analysis and debugging assistant built with Python, Flask, and Google Gemini.**
 
